@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>64squares — Chess intelligence</title>
+<style>
+:root{--bg:#090c12;--panel:#121923;--panel2:#17212d;--line:#283442;--muted:#8793a3;--text:#f2f5f7;--lime:#b7f36b;--red:#f07878;--amber:#e7bd69;--cyan:#76d6cc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button,input{font:inherit}.shell{display:grid;grid-template-columns:238px 1fr;min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:25px 17px;background:#0c1119;display:flex;flex-direction:column;gap:30px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.brandmark{width:39px;height:39px;border-radius:12px;background:var(--lime);color:#10170a;display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:-2px}.brand strong{font-size:19px;letter-spacing:-.7px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.4px}.navlabel{color:#657182;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:0 10px;margin-bottom:8px}.nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;color:#aeb8c5;text-decoration:none;margin:3px 0}.nav a.active{background:#1b2731;color:var(--lime);box-shadow:inset 2px 0 var(--lime)}.nav .ico{width:18px;text-align:center;font-size:16px}.sidefoot{margin-top:auto;border:1px solid var(--line);border-radius:12px;padding:14px;color:var(--muted);font-size:11px}.sidefoot b{color:var(--text);display:block;margin-bottom:5px}.main{max-width:1600px;width:100%;padding:28px 38px 50px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}.crumb{color:var(--muted);font-size:11px;letter-spacing:1.2px;font-weight:700}.topright{display:flex;align-items:center;gap:12px}.status{border:1px solid #34513a;color:var(--lime);background:#152318;border-radius:30px;padding:6px 10px;font-size:10px;font-weight:800;letter-spacing:.8px}.avatar{width:34px;height:34px;border-radius:50%;background:#263442;display:grid;place-items:center;color:var(--lime);font-weight:800}.hero{display:flex;justify-content:space-between;align-items:end;margin-bottom:23px}.eyebrow{color:var(--lime);font-size:10px;letter-spacing:1.8px;font-weight:800}.hero h1{font-size:clamp(30px,4vw,47px);line-height:1.05;letter-spacing:-2px;margin:8px 0}.hero p{color:var(--muted);margin:9px 0 0}.search{display:flex;gap:8px;background:var(--panel);border:1px solid var(--line);padding:6px;border-radius:12px;width:min(420px,100%)}.search input{background:transparent;border:0;outline:0;color:var(--text);padding:9px 10px;flex:1;min-width:0}.search button,.limebtn{background:var(--lime);color:#10170a;border:0;border-radius:8px;padding:10px 15px;font-weight:800;cursor:pointer}.grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,1fr);margin:18px 0}.card{background:linear-gradient(145deg,#141d28,#111821);border:1px solid var(--line);border-radius:14px;padding:17px;min-width:0}.statlabel{color:var(--muted);font-size:10px;letter-spacing:1px;font-weight:800}.statvalue{font-size:30px;font-weight:750;letter-spacing:-1.2px;margin:7px 0 0}.positive{color:var(--lime);font-size:11px}.muted{color:var(--muted)}.profile{display:flex;align-items:center;gap:13px;margin-bottom:16px}.profilepic{width:52px;height:52px;border-radius:15px;background:#263442;display:grid;place-items:center;color:var(--lime);font-weight:900;font-size:20px}.profile h2{margin:0;font-size:19px}.profile p{margin:2px 0;color:var(--muted);font-size:12px}.tag{font-size:10px;color:var(--lime);border:1px solid #3b5836;background:#182519;padding:4px 8px;border-radius:20px}.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:27px 0 12px}.sectionhead h2{font-size:17px;letter-spacing:-.3px;margin:0}.sectionhead span{color:var(--muted);font-size:10px;letter-spacing:1px}.twocol{grid-template-columns:1.4fr 1fr}.chart{height:190px;position:relative;padding:10px 5px 22px}.chart svg{width:100%;height:100%;overflow:visible}.chartgrid{stroke:#26313d;stroke-width:1;stroke-dasharray:3 5}.chartline{fill:none;stroke:var(--lime);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chartfill{fill:url(#fade)}.chartlabels{display:flex;justify-content:space-between;color:#687687;font-size:10px}.gamehead,.game{display:grid;grid-template-columns:1.5fr 1.2fr .7fr .7fr .7fr;gap:10px;align-items:center}.gamehead{padding:0 12px 9px;color:#6f7b8b;font-size:9px;letter-spacing:1px;font-weight:800}.game{padding:12px;border-top:1px solid #222d38;font-size:12px}.opponent{display:flex;align-items:center;gap:9px;font-weight:700}.pieceicon{width:30px;height:30px;border-radius:9px;background:#253341;display:grid;place-items:center;color:var(--lime);font-size:17px}.result{font-size:10px;font-weight:800;letter-spacing:.5px}.win{color:var(--lime)}.loss{color:var(--red)}.draw{color:var(--amber)}.review{color:var(--lime);text-decoration:none;font-size:10px;font-weight:800}.review:hover{text-decoration:underline}.reviewlayout{display:grid;grid-template-columns:minmax(280px,1.05fr) 1fr;gap:18px}.boardwrap{background:#0d131b;border:1px solid var(--line);border-radius:12px;padding:12px}.board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1}.sq{display:grid;place-items:center;font-size:clamp(20px,3vw,38px);line-height:1}.sq.light{background:#d9d5c9;color:#171c22}.sq.dark{background:#71866f;color:#171c22}.boardnote{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:10px;letter-spacing:.7px}.evalbox{margin-top:12px;display:flex;height:11px;border-radius:5px;overflow:hidden;background:#242d37}.evalwhite{width:68%;background:#eee}.evalblack{flex:1;background:#202630}.evalnumbers{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:6px}.moves{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}.move{padding:9px 10px;background:#1a2530;border-radius:8px;display:flex;justify-content:space-between;font-size:11px}.move b{font-weight:700}.brilliant{color:#b9a0f4}.best{color:var(--lime)}.good{color:#aab6c4}.mistake{color:var(--amber)}.blunder{color:var(--red)}.insights{grid-template-columns:repeat(4,1fr)}.insight{min-height:125px}.insight .symbol{font-size:20px;color:var(--lime)}.insight h3{margin:8px 0 3px;font-size:13px}.insight p{margin:0;color:var(--muted);font-size:11px}.footer{border-top:1px solid var(--line);margin-top:32px;padding-top:17px;display:flex;justify-content:space-between;color:#667283;font-size:10px;letter-spacing:.7px}.notice{color:#8e9aaa;font-size:10px;margin-top:13px}.mobiletop{display:none}
+@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.insights{grid-template-columns:repeat(2,1fr)}.twocol{grid-template-columns:1fr}.hero{display:block}.search{margin-top:18px}.reviewlayout{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.shell{display:block}.sidebar{display:none}.main{padding:20px 15px 35px}.mobiletop{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.top{display:none}.hero h1{font-size:35px}.stats{gap:9px}.card{padding:13px}.statvalue{font-size:25px}.gamehead,.game{grid-template-columns:1.35fr .7fr .7fr}.gamehead span:nth-child(2),.gamehead span:nth-child(4),.game span:nth-child(2),.game span:nth-child(4){display:none}.reviewlayout{grid-template-columns:1fr}.insights{gap:9px}.footer{gap:10px;flex-wrap:wrap}}
+</style>
+<style>
+:root{--card:var(--panel);--ink:var(--text);--dim:var(--muted);--accent:var(--lime)}
+[hidden]{display:none!important}
+input,select,#review button,#games+button{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+button{cursor:pointer}
+.game{width:100%;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);text-align:left}
+#review{display:flex;flex-wrap:wrap;gap:16px}#left{flex:1 1 320px;max-width:520px}#side{flex:1 1 260px}
+#wrap{display:flex;gap:6px}
+#bar{width:14px;background:#30343f;display:flex;flex-direction:column-reverse}
+#fill{background:#f4f5f8;height:50%;transition:height .2s}
+#board{flex:1;display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;container-type:inline-size}
+#board .sq{display:flex;align-items:center;justify-content:center;font-size:10cqw;line-height:1;position:relative;min-width:0;min-height:0;overflow:visible}
+#board .l{background:#c9d6d3}#board .d{background:#4d6a72}
+.hl{box-shadow:inset 0 0 0 100px #ffd3405c}
+#board .best{outline:3px solid #17a673;outline-offset:-3px}
+#board .w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}#board .b{color:#111}
+.badge{position:absolute;top:0;right:0;font:bold 2.8cqw system-ui;color:#fff;border-radius:9px;padding:2px 5px;z-index:1}
+#nav{display:flex;gap:6px;margin-top:8px}#nav button{flex:1}
+#graph{width:100%;height:70px;background:#30343f;cursor:pointer;margin-top:8px}
+table{width:100%;border-collapse:collapse}td{padding:2px 4px;border-bottom:1px solid var(--line)}
+td:not(:first-child){text-align:center}
+#moves{display:grid;grid-template-columns:1fr 1fr;gap:2px;max-height:240px;overflow:auto;margin-top:10px}
+#moves button{padding:4px 8px;text-align:left}#moves .on{border-color:var(--accent);border-width:2px}
+
+.row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line)}
+</style>
+</head><body>
+<div class="shell"><aside class="sidebar">
+ <div class="brand"><div class="brandmark">64</div><div><strong>64squares<span style="color:var(--lime)">.</span></strong><small>CHESS INTELLIGENCE</small></div></div>
+ <div class="nav"><div class="navlabel">WORKSPACE</div><a class="active" href="#overview"><span class="ico">◫</span>Overview</a><a href="#games"><span class="ico">♞</span>Recent games</a><a href="#review"><span class="ico">⌗</span>Game review</a><a href="#insights"><span class="ico">◈</span>Player insights</a></div>
+ <div class="nav"><div class="navlabel">DISCOVER</div><a href="#openings"><span class="ico">♜</span>Opening lab</a><a href="#insights"><span class="ico">⌁</span>Tactical fingerprint</a><a href="#insights"><span class="ico">◷</span>Time laboratory</a></div>
+ <div class="sidefoot"><b>64squares</b>Free reviews and insights from your public games.</div>
+</aside>
+<main class="main" id="overview"><div class="mobiletop"><div class="brand" style="padding:0"><div class="brandmark">64</div><div><strong>64squares<span style="color:var(--lime)">.</span></strong><small>CHESS INTELLIGENCE</small></div></div><span class="status">PROTOTYPE</span></div>
+ <section class="hero"><div><div class="eyebrow">YOUR CHESS, DECODED</div><h1>Understand your <span style="color:var(--lime)">next move.</span></h1><p>Your chess career, broken down move by move.</p></div>
+ <form class="search" id="form"><input id="user" aria-label="Chess.com username" placeholder="Chess.com username" required autocapitalize="off"> <button>Show my chess</button></form></section>
+<p id="status" role="status"></p>
+<div id="search" hidden>
+<p><select id="tc" aria-label="Time control"><option value="">All time controls</option><option>rapid</option><option>blitz</option><option>bullet</option><option>daily</option></select></p>
+<section class="grid stats" id="stats"></section>
+<section class="card"><h2>Rating trend</h2><svg id="trend" viewBox="0 0 100 40" preserveAspectRatio="none" width="100%" height="160"></svg><small id="range" class="muted"></small></section>
+<section id="games"><div class="sectionhead"><h2>Recent games</h2></div><div class="card" id="list"></div><p><button id="more">Show more games</button></p></section>
+<section id="insights"><div class="sectionhead"><h2>Player intelligence</h2></div><div class="grid insights" id="cards"></div></section>
+</div>
+<section id="review" hidden>
+  <p style="width:100%"><button id="back">Back to overview</button></p><div id="left">
+    <div id="top"></div><div id="wrap"><div id="bar"><div id="fill"></div></div><div id="board"></div></div><div id="bot"></div>
+    <div id="nav"><button data-go="start" aria-label="First move">⏮</button><button data-go="-1" aria-label="Previous move">◀</button><button data-go="1" aria-label="Next move">▶</button><button data-go="end" aria-label="Last move">⏭</button></div>
+    <svg id="graph" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+  </div>
+  <div id="side"><p id="note" role="status"></p><table id="summary"></table><div id="moves"></div></div>
+</section>
+</main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const SF='https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
+const DEPTH=12; // raise for stronger, slower reviews
+const TYPES={Brilliant:['!!','#0b9e9a'],Great:['!','#3a6fd0'],Best:['★','#178a55'],Excellent:['✓','#4a9a45'],Good:['•','#71856a'],Inaccuracy:['?!','#b58900'],Mistake:['?','#d9701e'],Miss:['×','#c0487a'],Blunder:['??','#c62f3b']};
+const VAL={p:1,n:3,b:3,r:5,q:9,k:99};
+let user='',archives=[],R=null,ply=0,job=0,engine=null;
+
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;return e}
+async function get(url){const r=await fetch(url);if(!r.ok)throw Error(r.status==404?'No Chess.com player with that username.':'Chess.com didn’t respond. Try again in a minute.');return r.json()}
+
+let all=[],shown=10;
+const DRAWS=['agreed','repetition','stalemate','insufficient','50move','timevsinsufficient'];
+const store=()=>{try{return JSON.parse(localStorage['64sq-'+user]||'{}')}catch{return {}}};
+function info(g){const c=g.white.username.toLowerCase()==user?'w':'b',me=c=='w'?g.white:g.black,op=c=='w'?g.black:g.white;
+  const res=me.result=='win'?'win':DRAWS.includes(me.result)?'draw':'loss';
+  const open=(g.pgn.match(/openings\/([^"]+)/)?.[1]||'Unknown').split(/-\d|\.\.\./)[0].split('-').slice(0,3).join(' ');
+  const mv=g.pgn.slice(g.pgn.indexOf('\n\n')).replace(/\{[^}]*\}/g,'').split(/\s+/).filter(x=>x&&!/^(\d+\.+|1-0|0-1|1\/2-1\/2|\*)$/.test(x));
+  const mine=mv.filter((_,i)=>i%2==(c=='w'?0:1));
+  const clk=[...g.pgn.matchAll(/%clk (\d+):(\d+):([\d.]+)/g)].filter((_,i)=>i%2==(c=='w'?0:1)).map(m=>m[1]*3600+m[2]*60+ +m[3]);
+  const base=parseInt(g.time_control);
+  return {g,c,me,op,res,open,end:res=='win'?op.result:me.result,len:Math.ceil(mv.length/2),castled:mine.some(x=>x.startsWith('O-O')),low:g.time_class!='daily'&&clk.some(t=>t<base*.1)}}
+const pct=a=>a.length?Math.round(100*a.filter(x=>x.res=='win').length/a.length)+'%':'–';
+const mean=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'–';
+const top=(a,key)=>Object.entries(a.reduce((o,x)=>((o[key(x)]??=[]).push(x),o),{})).sort((p,q)=>q[1].length-p[1].length).slice(0,5);
+function card(title,rows,id){const d=el('div','','card insight');if(id)d.id=id;d.append(el('h3',title));rows.forEach(([k,v])=>{const r=el('div','','row');r.append(el('span',k),el('b',v));d.append(r)});return d}
+function render(){
+  const tc=$('tc').value,G=all.filter(x=>!tc||x.g.time_class==tc),saved=store(),S=G.map(x=>saved[x.g.url]).filter(Boolean);
+  const main=top(G,x=>x.g.time_class)[0],same=main?main[1]:[];
+  $('stats').replaceChildren(...[[main?main[0]+' rating':'Rating',same[0]?.me.rating??'–'],['Games loaded',G.length],['Win rate',pct(G)],['Accuracy (reviewed here)',mean(S.map(s=>s.acc))]].map(([k,v])=>{const d=el('div','','card');d.append(el('div',k,'statlabel'),el('div',v,'statvalue'));return d}));
+  const r=same.map(x=>x.me.rating).reverse(),lo=Math.min(...r),hi=Math.max(...r);
+  $('trend').innerHTML=r.length>1?`<polyline fill="none" stroke="#b7f36b" stroke-width="2" vector-effect="non-scaling-stroke" points="${r.map((v,i)=>`${i/(r.length-1)*100},${38-(v-lo)/(hi-lo||1)*36}`)}"/>`:'';
+  $('range').textContent=r.length>1?`${main[0]}: lowest ${lo}, highest ${hi}`:'Not enough games yet.';
+  $('list').replaceChildren(...G.slice(0,shown).map(x=>{const b=el('button','','game');b.append(el('span',`${x.op.username} (${x.op.rating})`),el('span',x.open,'muted'),el('span',x.res.toUpperCase(),'result '+x.res),el('b',saved[x.g.url]?saved[x.g.url].acc.toFixed(1)+'%':'–'),el('span','Review','review'));b.onclick=()=>review(x.g);return b}));
+  $('more').hidden=shown>=G.length;
+  const split=(a,key)=>top(a,key).map(([k,v])=>[`${k} (${v.length})`,pct(v)+' won']);
+  const count=(a,key)=>top(a,key).map(([k,v])=>[k,v.length]);
+  const q=t=>S.length?S.reduce((s,x)=>s+(x.n[t]||0),0):'–';
+  const phase=i=>mean(S.map(s=>s.ph[i]).filter(v=>v!=null));
+  $('cards').replaceChildren(
+    card('Results by color',split(G,x=>x.c=='w'?'White':'Black')),
+    card('Openings',split(G,x=>x.open),'openings'),
+    card('How you win',count(G.filter(x=>x.res=='win'),x=>x.end)),
+    card('How you lose',count(G.filter(x=>x.res=='loss'),x=>x.end)),
+    card('Opponent strength',split(G,x=>x.op.rating>x.me.rating+50?'Higher rated':x.op.rating<x.me.rating-50?'Lower rated':'Similar')),
+    card('Time of day',split(G,x=>['Night','Morning','Afternoon','Evening'][Math.floor(new Date(x.g.end_time*1000).getHours()/6)])),
+    card('Clock',[['Games under 10% time',G.filter(x=>x.low).length],['Win rate in those',pct(G.filter(x=>x.low))]]),
+    card('King safety',split(G,x=>x.castled?'Castled':'Did not castle')),
+    card('Game length',split(G,x=>x.len<25?'Under 25 moves':x.len<=40?'25–40 moves':'Over 40 moves')),
+    card(`Move quality (${S.length} reviewed)`,['Brilliant','Best','Inaccuracy','Mistake','Miss','Blunder'].map(t=>[t,q(t)])),
+    card('Accuracy by phase',[['Opening (moves 1–10)',phase(0)],['Middlegame (11–30)',phase(1)],['Endgame (31+)',phase(2)]]))}
+$('form').onsubmit=async e=>{e.preventDefault();const name=$('user').value.trim().toLowerCase(),my=++job;$('status').textContent='Loading games…';
+  try{const {archives}=await get(`https://api.chess.com/pub/player/${encodeURIComponent(name)}/games/archives`);
+    const found=[];for(const url of archives.slice(-6).reverse())found.push(...(await get(url)).games.filter(g=>g.rules=='chess'&&g.pgn).reverse());
+    if(my!=job)return;if(!found.length)throw Error('No games found for that username.');
+    user=name;all=found.map(info);shown=10;engine?.terminate();$('review').hidden=true;$('search').hidden=false;$('status').textContent=`${user}: games from the last ${Math.min(6,archives.length)} active months.`;render()
+  }catch(x){$('status').textContent=x.message}};
+$('tc').onchange=()=>{shown=10;render()};
+$('more').onclick=()=>{shown+=20;render()};
+function save(){const s=store(),me=R.flip?'b':'w',acc=[[],[],[]],n={},every=[];
+  R.marks.forEach((x,i)=>{if(R.moves[i].color!=me)return;const m=Math.floor(i/2);acc[m<10?0:m<30?1:2].push(x.acc);every.push(x.acc);n[x.type]=(n[x.type]||0)+1});
+  if(!every.length)return;s[R.g.url]={acc:+mean(every),ph:acc.map(a=>a.length?+mean(a):null),n};
+  try{localStorage['64sq-'+user]=JSON.stringify(s)}catch{}}
+function startEngine(){engine?.terminate();engine=new Worker(URL.createObjectURL(new Blob([`importScripts('${SF}')`],{type:'text/javascript'})));engine.postMessage('setoption name MultiPV value 2')}
+// Scores are always returned from White's side, in centipawns
+function evaluate(fen){
+  const c=new Chess(fen),sign=c.turn()=='w'?1:-1;
+  if(c.in_checkmate())return Promise.resolve({cp:-10000*sign});
+  if(c.game_over())return Promise.resolve({cp:0});
+  return new Promise((ok,fail)=>{const lines={};
+    engine.onerror=()=>fail(Error('The chess engine didn’t load. Check your connection.'));
+    engine.onmessage=({data})=>{
+      const m=data.match(/multipv (\d) .*?score (cp|mate) (-?\d+).*? pv (\S+)/);
+      if(m&&!/bound/.test(data))lines[m[1]]={cp:sign*(m[2]=='cp'?+m[3]:Math.sign(+m[3])*(10000-Math.abs(m[3]))),move:m[4]};
+      if(data.startsWith('bestmove'))ok({...lines[1],second:lines[2]})};
+    engine.postMessage('position fen '+fen);engine.postMessage('go depth '+DEPTH)})}
+const win=cp=>100/(1+Math.exp(-.00368208*cp));
+
+function classify(i){
+  const m=R.moves[i],a=R.evals[i],b=R.evals[i+1],s=m.color=='w'?1:-1,mine=cp=>s>0?win(cp):100-win(cp);
+  const before=mine(a.cp),after=mine(b.cp),loss=Math.max(0,before-after),best=a.move==m.from+m.to+(m.promotion||'');
+  let type=best?'Best':loss<2?'Excellent':loss<5?'Good':loss<10?'Inaccuracy':loss<20?'Mistake':'Blunder';
+  if(loss>=10&&i&&R.marks[i-1].loss>=10&&after>=45)type='Miss';
+  if(best&&a.second&&before-mine(a.second.cp)>15)type='Great';
+  if(loss<2&&after>50&&before<90&&!'pk'.includes(m.piece)){
+    const c=new Chess(R.fens[i+1]),hits=c.moves({verbose:true}).filter(x=>x.to==m.to);
+    const sac=hits.some(h=>{if(VAL[m.piece]-(VAL[m.captured]||0)<2)return false;if(VAL[h.piece]<VAL[m.piece])return true;c.move(h);const back=c.moves({verbose:true}).some(x=>x.to==m.to);c.undo();return !back});
+    if(sac)type='Brilliant'}
+  return {type,loss,acc:Math.max(0,Math.min(100,103.1668*Math.exp(-.04354*loss)-3.1669))}}
+
+async function review(g){
+  const my=++job,c=new Chess();
+  if(!c.load_pgn(g.pgn,{sloppy:true})){$('status').textContent='That game couldn’t be read.';return}
+  const moves=c.history({verbose:true}),replay=new Chess(c.header().FEN||undefined),fens=[replay.fen()];
+  moves.forEach(m=>{replay.move(m.san);fens.push(replay.fen())});
+  R={g,moves,fens,evals:[],marks:[],flip:g.black.username.toLowerCase()==user};ply=0;
+  $('search').hidden=true;$('review').hidden=false;scrollTo(0,0);$('summary').textContent='';$('moves').textContent='';
+  show();
+  try{startEngine();
+    for(let i=0;i<fens.length;i++){
+      $('note').textContent=`Reviewing position ${i+1} of ${fens.length}…`;
+      const e=await evaluate(fens[i]);if(my!=job)return;
+      R.evals.push(e);if(i)R.marks.push(classify(i-1))}
+    summary();save();show()
+  }catch(x){$('note').textContent=x.message}}
+
+function summary(){
+  const rows=[['','White','Black']];
+  const avg=c=>{const a=R.marks.filter((_,i)=>R.moves[i].color==c);return a.length?(a.reduce((s,x)=>s+x.acc,0)/a.length).toFixed(1):'–'};
+  rows.push(['Accuracy',avg('w'),avg('b')]);
+  for(const t in TYPES)rows.push([`${TYPES[t][0]} ${t}`,...['w','b'].map(c=>R.marks.filter((x,i)=>x.type==t&&R.moves[i].color==c).length)]);
+  rows.forEach(r=>{const tr=el('tr');r.forEach(v=>tr.append(el('td',v)));$('summary').append(tr)});
+  R.moves.forEach((m,i)=>{const t=TYPES[R.marks[i].type],b=el('button',`${m.color=='w'?Math.floor(i/2)+1+'. ':''}${m.san} ${t[0]}`);b.style.color=t[1];b.onclick=()=>go(i+1);$('moves').append(b)})}
+
+function show(){
+  const pos=new Chess(R.fens[ply]),m=R.moves[ply-1],mark=R.marks[ply-1],prev=R.evals[ply-1],e=R.evals[ply];
+  $('board').textContent='';
+  for(let n=0;n<64;n++){
+    const k=R.flip?63-n:n,sq='abcdefgh'[k%8]+(8-Math.floor(k/8)),p=pos.get(sq);
+    const d=el('div',p?{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}[p.type]+'\uFE0E':'',`sq ${(k+Math.floor(k/8))%2?'d':'l'}`);
+    if(p)d.classList.add(p.color);
+    if(m&&(sq==m.from||sq==m.to))d.classList.add('hl');
+    if(mark&&mark.loss>=2&&prev.move&&(sq==prev.move.slice(0,2)||sq==prev.move.slice(2,4)))d.classList.add('best');
+    if(mark&&sq==m.to){const s=el('span',TYPES[mark.type][0],'badge');s.style.background=TYPES[mark.type][1];d.append(s)}
+    $('board').append(d)}
+  const names=[R.g.black.username,R.g.white.username];if(R.flip)names.reverse();
+  [$('top').textContent,$('bot').textContent]=names;
+  const w=e?win(e.cp):50;$('fill').style.height=(R.flip?100-w:w)+'%';$('bar').style.flexDirection=R.flip?'column':'column-reverse';
+  if(R.marks.length==R.moves.length&&R.evals.length){
+    let text='Use the arrows to step through the game.';
+    if(mark){text=`${m.san}: ${mark.type}.`;
+      if(mark.loss>=2&&prev.move){const b=new Chess(R.fens[ply-1]).move({from:prev.move.slice(0,2),to:prev.move.slice(2,4),promotion:prev.move[4]});text+=` The engine preferred ${b.san} (outlined in green).`}
+      text+=Math.abs(e.cp)>9000?' There is a forced mate.':` Evaluation ${(e.cp/100).toFixed(1)}.`}
+    $('note').textContent=text}
+  const pts=R.evals.map((x,i)=>`${i/Math.max(1,R.fens.length-1)*100},${100-win(x.cp)}`);
+  $('graph').innerHTML=pts.length?`<polygon fill="#f4f5f8" points="0,100 ${pts.join(' ')} ${pts.at(-1).split(',')[0]},100"/><path stroke="#f2b134" stroke-width="2" vector-effect="non-scaling-stroke" d="M${ply/Math.max(1,R.moves.length)*100} 0V100"/>`:'';
+  [...$('moves').children].forEach((b,i)=>b.classList.toggle('on',i==ply-1))}
+function go(n){ply=Math.max(0,Math.min(R.moves.length,n));show()}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{const v=b.dataset.go;go(v=='start'?0:v=='end'?1e9:ply+ +v)});
+$('graph').onclick=e=>{const r=$('graph').getBoundingClientRect();go(Math.round((e.clientX-r.left)/r.width*R.moves.length))};
+onkeydown=e=>{if(!$('review').hidden&&/Arrow(Left|Right)/.test(e.key))go(ply+(e.key=='ArrowLeft'?-1:1))};
+$('back').onclick=()=>{job++;engine?.terminate();engine=null;$('review').hidden=true;$('search').hidden=false;render()};
+document.querySelectorAll('.sidebar a').forEach(a=>a.onclick=()=>{if(!$('review').hidden&&a.hash!='#review')$('back').onclick()});
+</script></body></html>
