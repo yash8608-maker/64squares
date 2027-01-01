@@ -24,7 +24,7 @@ button{cursor:pointer}
 #board .l{background:#c9d6d3}#board .d{background:#4d6a72}
 .hl{box-shadow:inset 0 0 0 100px #ffd3405c}
 #board .best{outline:3px solid #17a673;outline-offset:-3px}
-#board .w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}#board .b{color:#111}
+#board .piece{display:block;position:relative;z-index:1;will-change:transform;line-height:1;pointer-events:none}\n#board .w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}#board .b{color:#111}
 .badge{position:absolute;top:0;right:0;font:bold 2.8cqw system-ui;color:#fff;border-radius:9px;padding:2px 5px;z-index:1}
 #nav{display:flex;gap:6px;margin-top:8px}#nav button{flex:1}
 #graph{width:100%;height:70px;background:#30343f;cursor:pointer;margin-top:8px}
@@ -37,6 +37,53 @@ td:not(:first-child){text-align:center}
 #wrap{align-items:flex-start}#bar{align-self:stretch;flex:0 0 14px}#left{min-width:0}
 #board{min-width:0;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));height:auto}
 #board .sq{padding:0;border:0;overflow:visible;aspect-ratio:auto;width:auto;height:auto;font-family:"Segoe UI Symbol","Noto Sans Symbols2",sans-serif}
+
+/* 64squares UI refinement — visual layer only */
+:root{--board-light:#e6e1d5;--board-dark:#78917a;--board-outline:#334452}
+html{scroll-behavior:smooth}
+button,a,input,select{transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+button:hover{filter:brightness(1.12)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+#status{min-height:20px;color:var(--lime);font-size:12px}
+#review{align-items:flex-start;padding-top:8px}
+#left{max-width: min(680px, 100%);flex:1 1 420px}
+#side{min-width:260px;flex:1 1 300px;background:linear-gradient(145deg,#141d28,#101720);border:1px solid var(--line);border-radius:14px;padding:16px}
+#top,#bot{font-size:12px;font-weight:750;letter-spacing:.2px;padding:8px 11px;background:#17212d;border:1px solid var(--line);border-radius:8px;margin:6px 0;color:var(--text)}
+#top:before{content:"BLACK  ";color:var(--muted);font-size:9px;letter-spacing:1px}
+#bot:before{content:"WHITE  ";color:var(--muted);font-size:9px;letter-spacing:1px}
+#wrap{gap:0;align-items:stretch;background:#0c121a;border:1px solid #344352;border-radius:12px;padding:10px;box-shadow:0 18px 45px #0005}
+#bar{width:19px;flex:0 0 19px;border-radius:5px;overflow:hidden;background:#202a35;align-self:stretch;min-height:0}
+#fill{width:100%;background:linear-gradient(180deg,#fff,#cbd1d6);transition:height .28s cubic-bezier(.2,.8,.2,1)}
+#board{border-radius:5px;overflow:hidden;box-shadow:0 4px 20px #0005}
+#board .l{background:var(--board-light)}
+#board .d{background:var(--board-dark)}
+#board .sq{font-size:clamp(22px,7.1cqw,58px);font-family:"Noto Sans Symbols 2","DejaVu Sans","Segoe UI Symbol",serif;cursor:default;user-select:none;transition:background-color .16s ease;animation:squareIn .2s ease both}
+#board .sq:nth-child(8n+1){animation-delay:0ms}#board .sq:nth-child(8n+2){animation-delay:12ms}#board .sq:nth-child(8n+3){animation-delay:24ms}#board .sq:nth-child(8n+4){animation-delay:36ms}
+#board .piece{display:block;position:relative;z-index:1;will-change:transform;line-height:1;pointer-events:none}\n#board .w{color:#fff;text-shadow:0 1px 1px #20252a,0 0 3px #1b2228;filter:drop-shadow(0 2px 1px #0004)}
+#board .b{color:#20252b;text-shadow:0 1px 0 #ffffff70;filter:drop-shadow(0 2px 1px #0003)}
+#board .hl{box-shadow:inset 0 0 0 100px #f6d45a55}
+#board .best{outline:3px solid #27c889;outline-offset:-4px;z-index:1}
+.badge{top:3px;right:3px;min-width:22px;text-align:center;font-size:clamp(9px,2.2cqw,15px);line-height:1.35;border:1px solid #ffffff55;box-shadow:0 2px 7px #0005;border-radius:6px;padding:1px 4px}
+#nav{gap:7px;margin:12px 0}
+#nav button{min-height:39px;background:#1a2632;border:1px solid #344352;border-radius:9px;color:#e8edf2;font-size:15px}
+#nav button:hover{background:#273747;border-color:#66834f}
+#graph{height:100px;background:linear-gradient(180deg,#1b2632,#111923);border:1px solid var(--line);border-radius:9px;padding:5px;overflow:visible}
+#side #note{margin:0 0 13px;padding:12px;border:1px solid #354638;background:#17251a;color:#d9f5c5;border-radius:9px;min-height:52px;font-size:12px}
+#summary{font-size:12px;margin-bottom:14px}
+#summary tr:first-child{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px}
+#summary td{padding:7px 6px;border-color:#283442}
+#summary tr:nth-child(n+2) td:first-child{color:#c2ccd6}
+#moves{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:360px;padding-right:3px}
+#moves button{background:#1a2530;border:1px solid #2d3a47;border-radius:8px;color:#e9eef3!important;padding:8px 9px;text-align:left;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:7px}
+#moves button:after{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;opacity:.9;flex:0 0 8px}
+#moves button.on{border-color:var(--lime);background:#253323;box-shadow:0 0 0 1px #b7f36b22}
+#back{background:#17212d;border:1px solid var(--line);color:var(--text);border-radius:9px}
+#review table{border-radius:9px;overflow:hidden}
+#review #left #top,#review #left #bot{display:flex;justify-content:space-between}
+@keyframes squareIn{from{opacity:.65;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+@media(max-width:900px){#review{display:grid;grid-template-columns:minmax(0,1fr)}#left{max-width:100%;width:100%}#side{width:100%}#board .sq{font-size:clamp(23px,8.4cqw,64px)}}
+@media(max-width:520px){#wrap{padding:6px;gap:5px}#bar{flex-basis:13px;width:13px}#nav button{min-height:42px}#side{padding:12px}#moves{max-height:280px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 </head><body>
 <div class="shell"><aside class="sidebar">
@@ -70,9 +117,9 @@ td:not(:first-child){text-align:center}
 const $=id=>document.getElementById(id);
 const SF='https://cdn.jsdelivr.net/npm/stockfish@10.0.2/src/stockfish.asm.js';
 const DEPTH=14; // raise for stronger, slower reviews
-const TYPES={Brilliant:['!!','#0b9e9a'],Great:['!','#3a6fd0'],Book:['B','#9b7653'],Best:['★','#178a55'],Excellent:['✓','#4a9a45'],Good:['•','#71856a'],Inaccuracy:['?!','#b58900'],Mistake:['?','#d9701e'],Miss:['×','#c0487a'],Blunder:['??','#c62f3b']};
+const TYPES={Brilliant:['✦','#9b79e8'],Great:['★','#4b91e8'],Book:['▤','#a98762'],Best:['✓','#36b878'],Excellent:['◎','#7fbd70'],Good:['●','#8b9aaa'],Inaccuracy:['?!','#d9ae4e'],Mistake:['!','#e88a48'],Miss:['×','#d46a9b'],Blunder:['✕','#ef626b']};
 const VAL={p:1,n:3,b:3,r:5,q:9,k:99};
-let user='',archives=[],R=null,ply=0,job=0,engine=null;
+let user='',archives=[],R=null,ply=0,job=0,engine=null,renderedPly=null;
 
 function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text??'';if(cls)e.className=cls;return e}
 async function get(url){const r=await fetch(url);if(!r.ok)throw Error(r.status==404?'No Chess.com player with that username.':'Chess.com didn’t respond. Try again in a minute.');return r.json()}
@@ -167,7 +214,7 @@ async function review(g){
   if(!c.load_pgn(g.pgn,{sloppy:true})){$('status').textContent='That game couldn’t be read.';return}
   const moves=c.history({verbose:true}),replay=new Chess(c.header().FEN||undefined),fens=[replay.fen()];
   moves.forEach(m=>{replay.move(m.san);fens.push(replay.fen())});
-  R={g,moves,fens,evals:[],marks:[],flip:g.black.username.toLowerCase()==user};ply=0;
+  R={g,moves,fens,evals:[],marks:[],flip:g.black.username.toLowerCase()==user};ply=0;renderedPly=null;
   $('search').hidden=true;$('review').hidden=false;scrollTo(0,0);$('summary').textContent='';$('moves').textContent='';
   show();
   try{startEngine();
@@ -187,19 +234,30 @@ function summary(){
   rows.push(['Accuracy',avg('w'),avg('b')]);
   for(const t in TYPES)rows.push([`${TYPES[t][0]} ${t}`,...['w','b'].map(c=>R.marks.filter((x,i)=>x.type==t&&R.moves[i].color==c).length)]);
   rows.forEach(r=>{const tr=el('tr');r.forEach(v=>tr.append(el('td',v)));$('summary').append(tr)});
-  R.moves.forEach((m,i)=>{const t=TYPES[R.marks[i].type],b=el('button',`${m.color=='w'?Math.floor(i/2)+1+'. ':''}${m.san} ${t[0]}`);b.style.color=t[1];b.onclick=()=>go(i+1);$('moves').append(b)})}
+  R.moves.forEach((m,i)=>{const t=TYPES[R.marks[i].type],b=el('button',`${m.color=='w'?Math.floor(i/2)+1+'. ':''}${m.san} · ${t[0]} ${R.marks[i].type}`);b.style.borderLeft=`3px solid ${t[1]}`;b.title=`${R.marks[i].type} move · ${R.marks[i].acc.toFixed(1)} accuracy`;b.onclick=()=>go(i+1);$('moves').append(b)})}
 
 function show(){
   const pos=new Chess(R.fens[ply]),m=R.moves[ply-1],mark=R.marks[ply-1],prev=R.evals[ply-1],e=R.evals[ply];
-  $('board').textContent='';
+  const board=$('board'),oldPly=renderedPly,oldRects={};
+  [...board.children].forEach(node=>{if(node.dataset.square)oldRects[node.dataset.square]=node.getBoundingClientRect()});
+  board.textContent='';
   for(let n=0;n<64;n++){
     const k=R.flip?63-n:n,sq='abcdefgh'[k%8]+(8-Math.floor(k/8)),p=pos.get(sq);
-    const d=el('div',p?{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}[p.type]+'\uFE0E':'',`sq ${(k+Math.floor(k/8))%2?'d':'l'}`);
-    if(p)d.classList.add(p.color);
+    const d=el('div','',`sq ${(k+Math.floor(k/8))%2?'d':'l'}`);d.dataset.square=sq;
+    if(p){d.classList.add(p.color);const piece=el('span',{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}[p.type]+'\uFE0E','piece');d.append(piece)}
     if(m&&(sq==m.from||sq==m.to))d.classList.add('hl');
     if(mark&&mark.loss>=2&&prev.move&&(sq==prev.move.slice(0,2)||sq==prev.move.slice(2,4)))d.classList.add('best');
-    if(mark&&sq==m.to){const s=el('span',TYPES[mark.type][0],'badge');s.style.background=TYPES[mark.type][1];d.append(s)}
-    $('board').append(d)}
+    if(mark&&sq==m.to){const badge=el('span',TYPES[mark.type][0],'badge');badge.style.background=TYPES[mark.type][1];badge.title=mark.type;badge.setAttribute('aria-label',mark.type);d.append(badge)}
+    board.append(d)
+  }
+  if(oldPly!==null&&Math.abs(ply-oldPly)===1){
+    const move=R.moves[Math.max(ply,oldPly)-1],from=oldPly<ply?move.from:move.to,to=oldPly<ply?move.to:move.from;
+    const old=oldRects[from],target=board.querySelector(`[data-square="${to}"] .piece`);
+    if(old&&target){const now=target.getBoundingClientRect(),dx=old.left-now.left,dy=old.top-now.top;
+      if(target.animate)target.animate([{transform:`translate(${dx}px,${dy}px) scale(1.04)`},{transform:'translate(0,0) scale(1)'}],{duration:210,easing:'cubic-bezier(.2,.8,.2,1)'});
+    }
+  }
+  renderedPly=ply;
   const names=[R.g.black.username,R.g.white.username];if(R.flip)names.reverse();
   [$('top').textContent,$('bot').textContent]=names;
   const w=e?win(e.cp):50;$('fill').style.height=(R.flip?100-w:w)+'%';$('bar').style.flexDirection=R.flip?'column':'column-reverse';
