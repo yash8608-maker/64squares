@@ -65,7 +65,7 @@ td:not(:first-child){text-align:center}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const SF='https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js';
+const SF='https://cdn.jsdelivr.net/npm/stockfish@10.0.2/src/stockfish.asm.js';
 const DEPTH=12; // raise for stronger, slower reviews
 const TYPES={Brilliant:['!!','#0b9e9a'],Great:['!','#3a6fd0'],Best:['★','#178a55'],Excellent:['✓','#4a9a45'],Good:['•','#71856a'],Inaccuracy:['?!','#b58900'],Mistake:['?','#d9701e'],Miss:['×','#c0487a'],Blunder:['??','#c62f3b']};
 const VAL={p:1,n:3,b:3,r:5,q:9,k:99};
@@ -87,19 +87,19 @@ function info(g){const c=g.white.username.toLowerCase()==user?'w':'b',me=c=='w'?
   return {g,c,me,op,res,open,end:res=='win'?op.result:me.result,len:Math.ceil(mv.length/2),castled:mine.some(x=>x.startsWith('O-O')),low:g.time_class!='daily'&&clk.some(t=>t<base*.1)}}
 const pct=a=>a.length?Math.round(100*a.filter(x=>x.res=='win').length/a.length)+'%':'–';
 const mean=a=>a.length?(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1):'–';
-const top=(a,key)=>Object.entries(a.reduce((o,x)=>((o[key(x)]??=[]).push(x),o),{})).sort((p,q)=>q[1].length-p[1].length).slice(0,5);
+const topN=(a,key)=>Object.entries(a.reduce((o,x)=>((o[key(x)]??=[]).push(x),o),{})).sort((p,q)=>q[1].length-p[1].length).slice(0,5);
 function card(title,rows,id){const d=el('div','','card insight');if(id)d.id=id;d.append(el('h3',title));rows.forEach(([k,v])=>{const r=el('div','','row');r.append(el('span',k),el('b',v));d.append(r)});return d}
 function render(){
   const tc=$('tc').value,G=all.filter(x=>!tc||x.g.time_class==tc),saved=store(),S=G.map(x=>saved[x.g.url]).filter(Boolean);
-  const main=top(G,x=>x.g.time_class)[0],same=main?main[1]:[];
+  const main=topN(G,x=>x.g.time_class)[0],same=main?main[1]:[];
   $('stats').replaceChildren(...[[main?main[0]+' rating':'Rating',same[0]?.me.rating??'–'],['Games loaded',G.length],['Win rate',pct(G)],['Accuracy (reviewed here)',mean(S.map(s=>s.acc))]].map(([k,v])=>{const d=el('div','','card');d.append(el('div',k,'statlabel'),el('div',v,'statvalue'));return d}));
   const r=same.map(x=>x.me.rating).reverse(),lo=Math.min(...r),hi=Math.max(...r);
   $('trend').innerHTML=r.length>1?`<polyline fill="none" stroke="#b7f36b" stroke-width="2" vector-effect="non-scaling-stroke" points="${r.map((v,i)=>`${i/(r.length-1)*100},${38-(v-lo)/(hi-lo||1)*36}`)}"/>`:'';
   $('range').textContent=r.length>1?`${main[0]}: lowest ${lo}, highest ${hi}`:'Not enough games yet.';
   $('list').replaceChildren(...G.slice(0,shown).map(x=>{const b=el('button','','game');b.append(el('span',`${x.op.username} (${x.op.rating})`),el('span',x.open,'muted'),el('span',x.res.toUpperCase(),'result '+x.res),el('b',saved[x.g.url]?saved[x.g.url].acc.toFixed(1)+'%':'–'),el('span','Review','review'));b.onclick=()=>review(x.g);return b}));
   $('more').hidden=shown>=G.length;
-  const split=(a,key)=>top(a,key).map(([k,v])=>[`${k} (${v.length})`,pct(v)+' won']);
-  const count=(a,key)=>top(a,key).map(([k,v])=>[k,v.length]);
+  const split=(a,key)=>topN(a,key).map(([k,v])=>[`${k} (${v.length})`,pct(v)+' won']);
+  const count=(a,key)=>topN(a,key).map(([k,v])=>[k,v.length]);
   const q=t=>S.length?S.reduce((s,x)=>s+(x.n[t]||0),0):'–';
   const phase=i=>mean(S.map(s=>s.ph[i]).filter(v=>v!=null));
   $('cards').replaceChildren(
